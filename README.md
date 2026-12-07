@@ -364,3 +364,14 @@ Run static analysis:
 ```bash
 make lint
 ```
+
+## Testing with CI services
+
+Run ordinary tests without service variables:
+
+```sh
+go test -race -count=1 -timeout=5m -v ./...
+make lint
+```
+
+This package needs no backend services.

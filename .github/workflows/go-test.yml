@@ -17,14 +17,14 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: "./go.mod"
-          ache-dependency-path: "./go.mod"
+          cache-dependency-path: "./go.sum"
           cache: true
 
       - name: Download dependencies
         run: go mod download
 
       - name: Run tests with race
-        run: go test -race ./...
+        run: go test -race -count=1 -timeout=5m -v ./...
 
   lint:
     name: lint
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: "./go.mod"
-          ache-dependency-path: "./go.mod"
+          cache-dependency-path: "./go.sum"
           cache: true
 
       - name: golangci-lint
