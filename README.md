@@ -375,3 +375,9 @@ make lint
 ```
 
 This package needs no backend services.
+
+## Payload encoding
+
+The driver preserves `Message.PayloadEncoding` as opaque uint8 metadata, including
+unknown values, through delivery, retries, lease expiration, dead letters and
+redrive. Payload bytes are never decrypted or re-encrypted by the driver.
