@@ -162,6 +162,7 @@ func TestVisibilityExpiryRedeliveryAndExtension(t *testing.T) {
 	msg := &queue.Message{
 		ID:                "visibility-message",
 		QueueName:         "jobs",
+		PayloadEncoding:   queue.PayloadEncoding(237),
 		Payload:           []byte("original"),
 		Extra:             []byte("original-extra"),
 		VisibilityTimeout: 200 * time.Millisecond,
@@ -230,6 +231,7 @@ func TestDeadLetterRedriveAndStats(t *testing.T) {
 		QueueName:         "alpha",
 		Namespace:         "app",
 		JobName:           "send",
+		PayloadEncoding:   queue.PayloadEncoding(237),
 		Payload:           []byte("before"),
 		Extra:             []byte("before-extra"),
 		VisibilityTimeout: time.Minute,
@@ -287,6 +289,7 @@ func TestDeadLetterRedriveAndStats(t *testing.T) {
 	require.Zero(t, stats.Dead)
 
 	redriven := popOne(t, q, ctx, "alpha")
+	require.Equal(t, deadCandidate.PayloadEncoding, redriven.PayloadEncoding)
 	require.Equal(t, deadCandidate.ID, redriven.ID)
 	require.Equal(t, "app", redriven.Namespace)
 	require.Equal(t, "send", redriven.JobName)
